@@ -29,13 +29,13 @@
   * Companies which product the movie
   * Companies which distribute the movie 
 
-**There is no relation between two companies which co-product or distribute a movie, they are linked with the movie**
+**There is no relation between two companies which co-product or distribute a movie, they are linked through the movie.**
 
 * Movies
-  * Actors who played in
-  * Film music composer
-  * Film director
-  * Film producer
+  * Actors (who played in)
+  * Film music composer (music created by)
+  * Film director (directed by)
+  * Film producer (produced by)
 
 * Other links
   * Music composer who frequently worked with a given Film director
@@ -43,6 +43,7 @@
   * Film director who frequently worked for a given studio
   * Actor who frequently worked with a given film director
   * Actor who frequently worked with a given actor
+  * Actor who worked for a given studio
   * Producer who works with a given film director
   * Producer who works with a given film music composer
   * Producer who works with a given actor
