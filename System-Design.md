@@ -38,7 +38,7 @@ Users can click on a suggestion to make their first query, which triggers UC3.
 #### System Sequence
 
 + Servlet Initialization: Resource names and URIs are collected from DBpedia and stored locally
-+ Index.html loads: An asynchronous HTTP GET request is made to the Servlet
++ Index.html loads: An asynchronous HTTP GET request is sent to the Servlet
   + field `action` has value `load-suggestions`
 + The Servlet selects randomly 5 resources and packs their name + uri into a Json reponse to send to the web page
   + field `response-type` has value `suggestions`
@@ -61,7 +61,7 @@ Then, the User clicks on a resource, which triggers UC3.
 
 + Servlet Initialization: Resource names and URIs are collected from DBpedia and stored locally
 + The User hits enter in the Search Bar, or clicks the Search Button
-+ An asynchronous HTTP GET request is made to the Servlet
++ An asynchronous HTTP GET request is sent to the Servlet
   + field `action` has value `query-by-name`
   + field `query` has for value the text typed by the user
 + The Servlet matches the query with the resource names stored locally and returns the best matches to the web page
@@ -89,6 +89,19 @@ In UC3, we know the URI of the node selected by the User. As soon as the node is
 Then, the Graph Area and the Side Panel are updated. The Graph Area focused node (node at the center of the Graph) is now the node that was selected.
 
 #### System Sequence
+
++ An asynchronous HTTP request is sent to the Servlet
+  + field `action` has value `query-by-uri`
+  + field `query` has for value the resource URI
++ The Servlet makes DBpedia requests to retrieve information about the resource
++ The Servlet makes DBpedia requests to retrieve the relationships between the resource and the other resources we are interested in
++ The Servlet sends its answer to the client web page
+  + field `response-type` has value `resource-info-graph`
+  + field `response-content` contains information about the resource, and a graph description
+    + field `resource-info` contains a list of relevant information about the resource
+      + information field names are to be defined
+    + field `resource-graph` contains a graph description in the Arbor.js Json graph format
++ The Side Panel and Graph Area are updated
 
 ### UC4 - Show Me More About This
 
