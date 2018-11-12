@@ -1,0 +1,127 @@
+# Semantic Data Model
+
+Our Data Model is based on the [DBpedia](https://wiki.dbpedia.org/) Knowledge Base.
+
+Model Resources are the graph nodes users can search and obtain information about. Users can navigate from one Resource to another Resource if they are connected by a Relationship.
+
+Resources directly connected to the current (focused) Resource are shown in the graph.
+
+## Model Resources
+
+### Film Production Company
+
+#### Definition
+
+Film Production Companies are defined by the following query:
+
+```
+SELECT ?c WHERE {
+  ?c rdf:type dbo:Company ;
+     rdf:type ?o .
+  FILTER regex(str(?o), "WikicatFilmProductionCompaniesOf")
+}
+```
+
+Film Production Companies can be film Distributors or Studios.
+
+#### Information
+
++ Logo
++ Number of employees
++ Number of films produced and distributed
++ Major films produced and distributed
++ Music composers who frequently worked for this studio, how many times ? (for a Studio)
++ Film directors who frequently worked for this studio, how many times ? (for a Studio)
++ Actors who frequently worked for this studio, how many times ? (for a Studio)
++ Film distributors that frequently worked with this studio, how many times ? (for a Studio)
++ Film producers that frequently worked with this studio, how many times ? (for a Studio)
++ Film studios that frequently worked with this distributor, how many times ? (for a Distributor)
+
+### Film
+
+#### Definition
+
+Films are defined by the following query:
+
+```
+SELECT DISTINCT ?f WHERE {
+  ?f rdf:type dbo:Film ;
+     dbo:runtime ?r .
+}
+ORDER BY ?f
+```
+
+Films must have a known running time (in seconds).
+
+#### Information
+
++ Budget
++ Box-Office revenue
++ Running time
+
+### Person
+
+#### Definition
+
+Persons involved in film-making are resources defined by the role they played in the making of the film. They are of several types:
+
++ Film Director
++ Film Music Composer
++ Film Producer
++ Actor
+
+The corresponding Relationships will be described later.
+
+#### Information - Film Director
+
++ Number of films he produced
++ Major film
++ Actors he frequently worked with
++ Music Composers he frequently worked with
++ Producers he frequently worked with
++ Studios he frequently worked for
+
+#### Information - Film Music Composer
+
++ Number of films he composed music for
++ Major film
++ Producers he frequently worked with
++ Film Directors he frequently worked with
++ Studios he frequently worked for
+
+#### Information - Film Producer
+
++ Number of films he produced
++ Major film
++ Actors he frequently worked with
++ Music Composers he frequently worked with
++ Film Directors he frequently worked with
++ Studios he frequently worked for
+
+#### Information - Actor
+
++ Number of films he starred in
++ Major films
++ Awards
++ Actors he frequently worked with
++ Producers he frequently worked with
++ Studios he frequently worked for
+
+## Relationships (Keywords)
+
+### Film was produced by Studio
+`?film dbp:studio ?studio`
+
+### Film was distributed by Distributor
+`?film dbo:distributor ?distributor`
+
+Companies which create movies
+Companies which product the movie
+Companies which distribute the movie 
+Subsidiary companies
+Parent companies
+Movies
+Actors (who played in)
+Film music composer (music created by)
+Film director (directed by)
+Film producer (produced by)
