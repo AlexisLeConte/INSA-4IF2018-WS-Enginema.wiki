@@ -11,7 +11,7 @@ The user types a company/film/producer name in the search bar. When he clicks on
 1. The request contains the text typed by the user in the search bar as a parameter of the post request
 2. The servlet uses the "query-by-name" action
 3. The action makes a SPARQL request with JENA to search all the company/film/producer that contains the text sent in the request and get [TO BE COMPLETED]
-4. With the result of the request, we make a data structure in JSON that he servlet send to the web page to make the graph with arbor.js
+4. With the result of the request, we make a data structure in JSON that the servlet send to the web page to make the graph with arbor.js
 
 ## Use case 2 : Click on a node
 
