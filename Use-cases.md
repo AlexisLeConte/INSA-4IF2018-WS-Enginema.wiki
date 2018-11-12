@@ -23,4 +23,4 @@ The user has already displayed a graph and he clicks on a node of this graph. Th
 
 * Servlet sequence :
 
-1.
+Same as UC1
