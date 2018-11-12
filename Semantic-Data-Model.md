@@ -109,19 +109,40 @@ The corresponding Relationships will be described later.
 
 ## Relationships (Keywords)
 
+Relationships are the links between Resources that allow the user to navigate in the graph.
+
 ### Film was produced by Studio
 `?film dbp:studio ?studio`
+
+Label : `produced` or `produced by`
 
 ### Film was distributed by Distributor
 `?film dbo:distributor ?distributor`
 
-Companies which create movies
-Companies which product the movie
-Companies which distribute the movie 
-Subsidiary companies
-Parent companies
-Movies
-Actors (who played in)
-Film music composer (music created by)
-Film director (directed by)
-Film producer (produced by)
+Label : `distributed` or `distributed by`
+
+### Actor starred in Film
+`?film dbo:starring ?actor`
+
+Label : `starred` or `starred in`
+
+### Music Composer composed music for Film
+`?film dbo:musicComposer ?composer`
+
+Label : `music composer of` or `music composed by`
+
+### Director directed Film
+`?film dbo:director ?director`
+
+Label : `directed` or `directed by`
+
+### Producer produced Film
+`?film dbo:producer ?producer`
+
+Label : `produced` or `produced by`
+
+### Company is subsidiary of Company
+`?`
+
+### Company is parent company of Company
+`?`
