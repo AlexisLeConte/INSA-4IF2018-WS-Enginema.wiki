@@ -65,10 +65,10 @@ Films must have a known running time (in seconds).
 
 Persons involved in film-making are resources defined by the role they played in the making of the film. They are of several types:
 
-+ Film Director
-+ Film Music Composer
-+ Film Producer
-+ Actor
++ Film Director (has directed at least one film)
++ Film Music Composer (has composed music for at least one film)
++ Film Producer (has produced at least one film)
++ Actor (starred in at least one film)
 
 The corresponding Relationships will be described later.
 
