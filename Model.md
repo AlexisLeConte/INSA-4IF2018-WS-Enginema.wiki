@@ -7,6 +7,11 @@
   * Subsidiary companies
   * Parent companies
   * Number of films produced
+  * Famous film
+  * Music composer who frequently worked for this studio
+  * Film director who frequently worked for this studio
+  * Producer who worked for this studio
+  * Actor who worked for this studio
 
 * Movies
   * Budget
@@ -15,12 +20,29 @@
 
 * Actors
   * Number of films played in
-  * Famous film (*how to determine a famous film for an actor ?*)
+  * Famous film
   * Awards
+  * Actor who frequently worked with this actor
+  * Producer who worked with this actor
+  * Studio where worked this actor
 
 * Film music composer
+  * Famous film
+  * Producer who works with this film music composer
+  * Film director who works with this film music composer
+  * Studio where worked this film music composer
 * Film director
+  * Famous film
+  * Music composer who frequently worked with this film director
+  * Actor who frequently worked with this film director
+  * Producer who worked with this film director
+  * Studio where worked this film director
 * Film producer
+  * Famous film
+  * Actor who frequently worked with this film producer
+  * Music composer who worked with this film producer
+  * Studio where worked this film producer
+  * Film director who worked with this film producer
 
 ## Relations
 
@@ -36,15 +58,3 @@
   * Film music composer (music created by)
   * Film director (directed by)
   * Film producer (produced by)
-
-* Other informations
-  * Music composer who frequently worked with a given Film director
-  * Music composer who frequently worked for a given studio
-  * Film director who frequently worked for a given studio
-  * Actor who frequently worked with a given film director
-  * Actor who frequently worked with a given actor
-  * Actor who worked for a given studio
-  * Producer who works with a given film director
-  * Producer who works with a given film music composer
-  * Producer who works with a given actor
-  * Producer who works for a given studio
