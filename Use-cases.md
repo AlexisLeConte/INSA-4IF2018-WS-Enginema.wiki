@@ -2,4 +2,4 @@
 
 ## List of use cases
 
-⋅⋅* Use case 1 : Text search
+* Use case 1 : Text search
