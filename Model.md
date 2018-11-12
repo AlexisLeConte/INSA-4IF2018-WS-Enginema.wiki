@@ -1,6 +1,6 @@
 # Model
 
-## Nods
+## Nodes
 * Companies
   * Number of employee
   * Logo
