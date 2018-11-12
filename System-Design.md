@@ -21,7 +21,7 @@ Every data transfer must be formatted in Json, and must observe the following ru
 
 ## User Interface
 
-
+![/wiki/mockup.png](https://github.com/AlexisLeConte/IF-4-WS-Project/blob/master/wiki/mockup.png)
 
 ## Use Cases
 
