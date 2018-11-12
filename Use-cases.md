@@ -1,5 +1,7 @@
 # USE CASES
 
+![](IF-4-WS-Project/lab/Use case/cu.png)
+
 ## Use case 1 : Text search
 
 * Description :
