@@ -1,8 +1,10 @@
-# USE CASES
+# System Design
+
+## Use Cases
 
 ![](https://github.com/AlexisLeConte/IF-4-WS-Project/blob/master/wiki/use-cases.png)
 
-## Use case 1 : Text search
+### Use case 1 : Text search
 
 * Description :
 
@@ -15,7 +17,7 @@ The user types a company/film/producer name in the search bar. When he clicks on
 3. The action makes a SPARQL request with JENA to search all the company/film/producer that contains the text sent in the request and get [TO BE COMPLETED]
 4. With the result of the request, we make a data structure in JSON that the servlet send to the web page to make the graph with arbor.js
 
-## Use case 2 : Click on a node
+### Use case 2 : Click on a node
 
 * Description :
 
