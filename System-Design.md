@@ -10,7 +10,7 @@ The System is a Java Web Application (built with Maven), made of two parts:
 
 Using a Servlet between our web page and DBpedia allows us to keep some data in the Servlet's memory, which is very convenient:
 + We make less DBpedia queries, so we spend less time querying the same data multiple times ;
-+ We can match user queries and DBpedia Resources with more sophisticated methods than a regex, for instance with a Levenshtein Distance algorithm if the user made a typo.
++ We can match User queries and DBpedia Resources with more sophisticated methods than a regex, for instance with a Levenshtein Distance algorithm if the User made a typo.
 
 ### Data Transfer Specifications
 
@@ -21,7 +21,7 @@ Every data transfer must be formatted in Json, and must observe the following ru
 
 ## User Interface
 
-*TODO: Add UI Mockups*
+
 
 ## Use Cases
 
@@ -33,18 +33,19 @@ Every data transfer must be formatted in Json, and must observe the following ru
 
 When the page loads, nothing is displayed in the Graph Area, but some query suggestions appear in the Side Panel. These suggestions are selected randomly from all the resources the Servlet has access to.
 
-Users can click on a suggestion to make their first query.
+Users can click on a suggestion to make their first query, which triggers UC3.
 
 #### System Sequence
 
 + Servlet Initialization: Resource names and URIs are collected from DBpedia and stored locally
-+ Index.html loads: An asynchronous HTML GET request is made to the Servlet
++ Index.html loads: An asynchronous HTTP GET request is made to the Servlet
   + field `action` has value `load-suggestions`
 + The Servlet selects randomly 5 resources and packs their name + uri into a Json reponse to send to the web page
   + field `response-type` has value `suggestions`
   + field `response-content` contains a list of suggestions
-    + for each suggestion, there are two fields: `resource-name` and `resource-uri`
-+ Resources names are displayed in the client's Side Panel
+    + for each suggestion, there are three fields: `resource-name`, `resource-type` and `resource-uri`
+    + `resource-type` has for value one of `company`, `film` or `person`
++ Resources names and types are displayed in the client's Side Panel
 + The User clicks on a Resource Name
 + A new request is sent to the Servlet (cf. UC3)
 
@@ -52,7 +53,28 @@ Users can click on a suggestion to make their first query.
 
 #### Description
 
+The User types a resource name (Company/Film/Person) using the Search Bar and hits enter (or the Search Button). This clears the Graph Area and the Side Panel. Results are displayed in the Side Panel, as in UC1.
+
+Then, the User clicks on a resource, which triggers UC3.
+
 #### System Sequence
+
++ Servlet Initialization: Resource names and URIs are collected from DBpedia and stored locally
++ The User hits enter in the Search Bar, or clicks the Search Button
++ An asynchronous HTTP GET request is made to the Servlet
+  + field `action` has value `query-by-name`
+  + field `query` has for value the text typed by the user
++ The Servlet matches the query with the resource names stored locally and returns the best matches to the web page
+  + the first pass of the matching algorithm tries to find the resource names that contain the query keywords
+  + the second pass of the matching algorithm applies the Levenshtein Distance and returns the best results
+  + field `response-type` has value `query-results` or `no-result` if no results were found
+  + field `response-content` contains the query results
+    + for each result, there are three fields: `resource-name`, `resource-type` and `resource-uri`
+    + `resource-type` has for value one of `company`, `film` or `person`
++ The number of results is displayed in the client's Side Panel
++ Resources names and types are displayed in the client's Side Panel
++ The User clicks on a Resource Name
++ A new request is sent to the Servlet (cf. UC3)
 
 ### UC3 - Search Resource URI
 
@@ -60,21 +82,19 @@ Users can click on a suggestion to make their first query.
 
 #### System Sequence
 
+### UC4 - Show Me More About This
+
+#### Description
+
+Details Side Panel and Wikipedia redirection
+
+*Will be designed and implemented in Iteration 2.*
+
+#### System Sequence
+
+*Will be designed and implemented in Iteration 2.*
 
 
-
-
-
-### Use case 1 : Text search
-
-* Description :
-
-The user types a company/film/producer name in the search bar. When he clicks on "search" or when he presses the enter key, we send an ajax GET request to the servlet containing the text typed by the user and the parameters of the request (to be determined later). The servlet response should allow us to draw the graph with arbor.js, containing an array of node with links between nodes.
-
-* Servlet sequence :
-
-1. The request contains the text typed by the user in the search bar as a parameter of the GET request
-2. The servlet uses the "query-by-name" action
 3. The action makes a SPARQL request with JENA to search all the company/film/producer that contains the text sent in the request and get [TO BE COMPLETED]
 4. With the result of the request, we make a data structure in JSON that the servlet send to the web page to make the graph with arbor.js
 
@@ -82,7 +102,7 @@ The user types a company/film/producer name in the search bar. When he clicks on
 
 * Description :
 
-The user has already displayed a graph and he clicks on a node of this graph. This allows to "move" the graph, i.e. center the graph on this new node and display all the links of this node. This action send a request to the servlet to get the new graph focused on the node clicked
+The User has already displayed a graph and he clicks on a node of this graph. This allows to "move" the graph, i.e. center the graph on this new node and display all the links of this node. This action send a request to the servlet to get the new graph focused on the node clicked
 
 * Servlet sequence :
 
