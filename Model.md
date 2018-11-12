@@ -37,7 +37,7 @@
   * Film director (directed by)
   * Film producer (produced by)
 
-* Other links
+* Other informations
   * Music composer who frequently worked with a given Film director
   * Music composer who frequently worked for a given studio
   * Film director who frequently worked for a given studio
