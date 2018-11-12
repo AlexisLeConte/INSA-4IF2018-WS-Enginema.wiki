@@ -1,6 +1,6 @@
 # USE CASES
 
-![](IF-4-WS-Project/lab/Use case/cu.png)
+![](https://github.com/AlexisLeConte/IF-4-WS-Project/blob/master/lab/Use%20case/cu.png)
 
 ## Use case 1 : Text search
 
