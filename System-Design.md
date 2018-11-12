@@ -80,6 +80,14 @@ Then, the User clicks on a resource, which triggers UC3.
 
 #### Description
 
+UC3 is accessible:
++ From UC1: The User clicks on a suggestion ;
++ From UC2: The User clicks on a query result ;
++ From a non-empty Graph Area: The User clicks on a node to focus his exploration on this node.
+
+In UC3, we know the URI of the node selected by the User. As soon as the node is selected, a request is sent to the Servlet to get information about this node and its relationships.
+Then, the Graph Area and the Side Panel are updated. The Graph Area focused node (node at the center of the Graph) is now the node that was selected.
+
 #### System Sequence
 
 ### UC4 - Show Me More About This
@@ -93,17 +101,3 @@ Details Side Panel and Wikipedia redirection
 #### System Sequence
 
 *Will be designed and implemented in Iteration 2.*
-
-
-3. The action makes a SPARQL request with JENA to search all the company/film/producer that contains the text sent in the request and get [TO BE COMPLETED]
-4. With the result of the request, we make a data structure in JSON that the servlet send to the web page to make the graph with arbor.js
-
-### Use case 2 : Click on a node
-
-* Description :
-
-The User has already displayed a graph and he clicks on a node of this graph. This allows to "move" the graph, i.e. center the graph on this new node and display all the links of this node. This action send a request to the servlet to get the new graph focused on the node clicked
-
-* Servlet sequence :
-
-Same as UC1
