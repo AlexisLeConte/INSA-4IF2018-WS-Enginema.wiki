@@ -99,9 +99,10 @@ Then, the Graph Area and the Side Panel are updated. The Graph Area focused node
   + field `response-type` has value `resource-info-graph`
   + field `response-content` contains information about the resource, and a graph description
     + field `resource-info` contains a list of relevant information about the resource
-      + information field names are to be defined
+      + each information contains the fields: `info-type`, `info-value`, `info-uri` (Optional)
     + field `resource-graph` contains a graph description in the Arbor.js Json graph format
-      + this field has two inner fields `nodes` and `edges`
+      + a node data field has the following format: `{name: "", uri: "", color: ""}`
+      + an edge data field has the following format: `{relationship: ""}`
 + The Side Panel and Graph Area are updated
 
 ### UC4 - Show Me More About This
