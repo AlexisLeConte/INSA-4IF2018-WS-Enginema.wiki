@@ -101,6 +101,7 @@ Then, the Graph Area and the Side Panel are updated. The Graph Area focused node
     + field `resource-info` contains a list of relevant information about the resource
       + information field names are to be defined
     + field `resource-graph` contains a graph description in the Arbor.js Json graph format
+      + this field has two inner fields `nodes` and `edges`
 + The Side Panel and Graph Area are updated
 
 ### UC4 - Show Me More About This
