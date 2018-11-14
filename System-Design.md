@@ -16,8 +16,8 @@ Using a Servlet between our web page and DBpedia allows us to keep some data in 
 
 Every data transfer must be formatted in Json, and must observe the following rules:
 + Requests must contain a field named `action`, used to specify the request type ;
-+ Answers must contain a field named `response-type`, used to specify the type of the response. This field has value `error` if the request couldn't be satisfied by the server ;
-+ Answers should contain a field named `response-content`, to hold the response content.
++ Answers must contain a field named `responseType`, used to specify the type of the response. This field has value `error` if the request couldn't be satisfied by the server ;
++ Answers should contain a field named `responseContent`, to hold the response content.
 
 ## User Interface
 
@@ -39,12 +39,12 @@ Users can click on a suggestion to make their first query, which triggers UC3.
 
 + Servlet Initialization: Resource names and URIs are collected from DBpedia and stored locally
 + Index.html loads: An asynchronous HTTP GET request is sent to the Servlet
-  + field `action` has value `load-suggestions`
+  + field `action` has value `loadSuggestions`
 + The Servlet selects randomly 5 resources and packs their name + uri into a Json reponse to send to the web page
-  + field `response-type` has value `suggestions`
-  + field `response-content` contains a list of suggestions
-    + for each suggestion, there are three fields: `resource-name`, `resource-type` and `resource-uri`
-    + `resource-type` has for value one of `company`, `film` or `person`
+  + field `responseType` has value `suggestions`
+  + field `responseContent` contains a list of suggestions
+    + for each suggestion, there are three fields: `resourceName`, `resourceType` and `resourceUri`
+    + `resourceType` has for value one of `company`, `film` or `person`
 + Resources names and types are displayed in the client's Side Panel
 + The User clicks on a Resource Name
 + A new request is sent to the Servlet (cf. UC3)
@@ -62,15 +62,15 @@ Then, the User clicks on a resource, which triggers UC3.
 + Servlet Initialization: Resource names and URIs are collected from DBpedia and stored locally
 + The User hits enter in the Search Bar, or clicks the Search Button
 + An asynchronous HTTP GET request is sent to the Servlet
-  + field `action` has value `query-by-name`
+  + field `action` has value `queryByName`
   + field `query` has for value the text typed by the user
 + The Servlet matches the query with the resource names stored locally and returns the best matches to the web page
   + the first pass of the matching algorithm tries to find the resource names that contain the query keywords
   + the second pass of the matching algorithm applies the Levenshtein Distance and returns the best results
-  + field `response-type` has value `query-results` or `no-result` if no results were found
-  + field `response-content` contains the query results
-    + for each result, there are three fields: `resource-name`, `resource-type` and `resource-uri`
-    + `resource-type` has for value one of `company`, `film` or `person`
+  + field `responseType` has value `query-results` or `no-result` if no results were found
+  + field `responseContent` contains the query results
+    + for each result, there are three fields: `resourceName`, `resourceType` and `resourceUri`
+    + `resourceType` has for value one of `company`, `film` or `person`
 + The number of results is displayed in the client's Side Panel
 + Resources names and types are displayed in the client's Side Panel
 + The User clicks on a Resource Name
@@ -91,18 +91,18 @@ Then, the Graph Area and the Side Panel are updated. The Graph Area focused node
 #### System Sequence
 
 + An asynchronous HTTP request is sent to the Servlet
-  + field `action` has value `query-by-uri`
+  + field `action` has value `queryByUri`
   + field `query` has for value the resource URI
 + The Servlet makes DBpedia requests to retrieve information about the resource
 + The Servlet makes DBpedia requests to retrieve the relationships between the resource and the other resources we are interested in
 + The Servlet sends its answer to the client web page
-  + field `response-type` has value `resource-info-graph`
-  + field `response-content` contains information about the resource, and a graph description
-    + field `resource-info` contains a list of relevant information about the resource
-      + each information contains the fields: `info-type`, `info-value`, `info-uri` (Optional)
-    + field `resource-graph` contains a graph description in the Arbor.js Json graph format
+  + field `responseType` has value `resource-info-graph`
+  + field `responseContent` contains information about the resource, and a graph description
+    + field `resourceInfo` contains a list of relevant information about the resource
+      + each information contains the fields: `infoType`, `infoValue`, `infoUri` (Optional)
+    + field `resourceGraph` contains a graph description in the Arbor.js Json graph format
       + a node data field has the following format: `{name: "", uri: "", color: ""}`
-      + an edge data field has the following format: `{relationship: ""}`
+      + an edge data field has the following format: `{type: ""}`
 + The Side Panel and Graph Area are updated
 
 ### UC4 - Show Me More About This
