@@ -67,7 +67,7 @@ Then, the User clicks on a resource, which triggers UC3.
 + The Servlet matches the query with the resource names stored locally and returns the best matches to the web page
   + the first pass of the matching algorithm tries to find the resource names that contain the query keywords
   + the second pass of the matching algorithm applies the Levenshtein Distance and returns the best results
-  + field `responseType` has value `query-results` or `no-result` if no results were found
+  + field `responseType` has value `queryResults` or `noResult` if no results were found
   + field `responseContent` contains the query results
     + for each result, there are three fields: `resourceName`, `resourceType` and `resourceUri`
     + `resourceType` has for value one of `company`, `film` or `person`
