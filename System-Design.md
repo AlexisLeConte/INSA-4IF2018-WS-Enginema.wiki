@@ -96,7 +96,7 @@ Then, the Graph Area and the Side Panel are updated. The Graph Area focused node
 + The Servlet makes DBpedia requests to retrieve information about the resource
 + The Servlet makes DBpedia requests to retrieve the relationships between the resource and the other resources we are interested in
 + The Servlet sends its answer to the client web page
-  + field `responseType` has value `resource-info-graph`
+  + field `responseType` has value `resourceInfoGraph`
   + field `responseContent` contains information about the resource, and a graph description
     + field `resourceInfo` contains a list of relevant information about the resource
       + each information contains the fields: `infoType`, `infoValue`, `infoUri` (Optional)
