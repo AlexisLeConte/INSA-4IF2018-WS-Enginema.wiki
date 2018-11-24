@@ -133,20 +133,49 @@ Where `uri` is a film resource URI.
 ##### Film Actors
 
 ```
-
+SELECT ?actor ?name WHERE {
+  <uri> rdf:type dbo:Film ;
+        dbo:starring ?actor .
+  ?actor rdfs:label ?name .
+  FILTER (lang(?name) = "en")
+}
 ```
+
+Where `uri` is a film resource URI.
 
 ##### Film Director
 
 ```
-
+SELECT ?director ?name WHERE {
+  <uri> rdf:type dbo:Film ;
+        dbo:director ?director .
+  ?director rdfs:label ?name .
+  FILTER (lang(?name) = "en")
+}
 ```
+
+Where `uri` is a film resource URI.
 
 ##### Film Music Composer
 
 ```
-
+SELECT ?composer ?name WHERE {
+  <uri> rdf:type dbo:Film ;
+        dbo:musicComposer ?composer .
+  ?composer rdfs:label ?name .
+  FILTER (lang(?name) = "en")
+}
 ```
+
+Where `uri` is a film resource URI.
+
+##### Film Studio
+
+
+
+##### Film Distributor
+
+Where `uri` is a film resource URI.
 
 ### Person
 
