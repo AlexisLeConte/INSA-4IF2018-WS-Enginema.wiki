@@ -168,7 +168,12 @@ Where `uri` is a film resource URI.
 #### Film Studio
 
 ```
-
+SELECT ?studio ?name WHERE {
+  <uri> rdf:type dbo:Film ;
+        dbp:studio ?studio .
+  ?studio rdfs:label ?name .
+  FILTER (lang(?name) = "en")
+}
 ```
 
 Where `uri` is a film resource URI.
@@ -176,7 +181,12 @@ Where `uri` is a film resource URI.
 #### Film Distributor
 
 ```
-
+SELECT ?distributor ?name WHERE {
+  <uri> rdf:type dbo:Film ;
+        dbo:distributor ?distributor .
+  ?distributor rdfs:label ?name .
+  FILTER (lang(?name) = "en")
+}
 ```
 
 Where `uri` is a film resource URI.
@@ -188,13 +198,17 @@ Where `uri` is a film resource URI.
 Persons involved in film-making are resources defined by the role they played in the making of the film. They are of several types:
 
 + Film Director (has directed at least one film)
+  ```
+  SELECT DISTINCT ?director ?name WHERE {
+    
+  }
+  ```
 + Film Music Composer (has composed music for at least one film)
-+ Film Producer (has produced at least one film)
+
 + Actor (starred in at least one film)
 
-The corresponding Relationships will be described later.
 
-### Information - Film Director
+### Film Director Information
 
 + Number of films he produced
 + Major film
