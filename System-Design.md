@@ -105,14 +105,3 @@ Then, the Graph Area and the Side Panel are updated. The Graph Area focused node
       + an edge data field has the following format: `{type: ""}`
 + The Side Panel and Graph Area are updated
 
-### UC4 - Show Me More About This
-
-#### Description
-
-Details Side Panel and Wikipedia redirection
-
-*Will be designed and implemented in Iteration 2.*
-
-#### System Sequence
-
-*Will be designed and implemented in Iteration 2.*
