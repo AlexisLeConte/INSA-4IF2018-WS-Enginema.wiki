@@ -2,9 +2,7 @@
 
 Our Data Model is based on the [DBpedia](https://wiki.dbpedia.org/) Knowledge Base.
 
-Model Resources are the graph nodes users can search and obtain information about. Users can navigate from one Resource to another Resource if they are connected by a Relationship.
-
-Resources directly connected to the current (focused) Resource are shown in the graph.
+This document defines the Model Resources, which are the RDF graph subjects users can search and obtain information about. Users can navigate from one Resource to another Resource if they are connected by a Relationship.
 
 ## Film Production Company
 
