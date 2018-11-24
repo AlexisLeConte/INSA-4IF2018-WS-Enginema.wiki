@@ -18,6 +18,20 @@ Our goal is to allow users to *explore* Film Industry actors and their relations
   * The most important relationships between the result and other resources are displayed in a graph
 * It is possible to navigate from the selected result to related resources by clicking on the graph or on any other resource that appears in the side panel
 
+Search Suggestions:
+
+![/wiki/search-suggestions.png](https://github.com/AlexisLeConte/IF-4-WS-Project/blob/master/wiki/search-suggestions.png)
+
+Query Results:
+
+![/wiki/search-morgan-freeman.png](https://github.com/AlexisLeConte/IF-4-WS-Project/blob/master/wiki/search-morgan-freeman.png)
+
+Details:
+
+![/wiki/details-morgan-freeman.png](https://github.com/AlexisLeConte/IF-4-WS-Project/blob/master/wiki/details-morgan-freeman.png)
+
+![/wiki/details-morgan-freeman-2.png](https://github.com/AlexisLeConte/IF-4-WS-Project/blob/master/wiki/details-morgan-freeman-2.png)
+
 Semantic information is obtained from the DBpedia RDF Knowledge Base using SPARQL queries. Queries are sent to the DBpedia SPARQL endpoint by a Java Servlet using the Jena framework.
 
 ## Table of Content
