@@ -15,10 +15,12 @@ Resources directly connected to the current (focused) Resource are shown in the 
 Film Production Companies are defined by the following query:
 
 ```
-SELECT ?c WHERE {
-  ?c rdf:type dbo:Company ;
-     rdf:type ?o .
-  FILTER regex(str(?o), "WikicatFilmProductionCompaniesOf")
+SELECT ?company ?name WHERE {
+  ?company rdf:type dbo:Company ;
+           rdf:type ?o ;
+           rdfs:label ?name .
+  FILTER regex(str(?o), "WikicatFilmProductionCompaniesOf") .
+  FILTER (lang(?name) = "en")
 }
 ```
 
@@ -26,10 +28,49 @@ Film Production Companies can be film Distributors or Studios.
 
 #### Information
 
-+ Logo
-+ Number of employees
-+ Number of films produced and distributed
-+ Major films produced and distributed
+##### Number of employees
+
+```
+SELECT ?n WHERE {
+  <uri> rdf:type dbo:Company ;
+        dbo:numberOfEmployees ?n .
+}
+```
+
+Where `uri` is a company resource URI.
+
+#### Relationships
+
+##### Films Produced
+
+```
+SELECT ?film ?name WHERE {
+  ?film rdf:type dbo:Film ;
+        dbp:studio <uri> ;
+        rdfs:label name .
+  FILTER (lang(?name) = "en") .
+  OPTIONAL {?film dbo:gross ?gross}
+} ORDER BY DESC (xsd:integer(?gross))
+```
+
+Where `uri` is a compay resource URI.
+
+##### Films Distributed
+
+```
+SELECT ?film ?name WHERE {
+  ?film rdf:type dbo:Film ;
+        dbo:distributor <uri> ;
+        rdfs:label name .
+  FILTER (lang(?name) = "en") .
+  OPTIONAL {?film dbo:gross ?gross}
+} ORDER BY DESC (xsd:integer(?gross))
+```
+
+Where `uri` is a compay resource URI.
+
+##### Other ideas (not implemented)
+
 + Music composers who frequently worked for this studio, how many times ? (for a Studio)
 + Film directors who frequently worked for this studio, how many times ? (for a Studio)
 + Actors who frequently worked for this studio, how many times ? (for a Studio)
@@ -44,20 +85,68 @@ Film Production Companies can be film Distributors or Studios.
 Films are defined by the following query:
 
 ```
-SELECT DISTINCT ?f WHERE {
-  ?f rdf:type dbo:Film ;
-     dbo:runtime ?r .
+SELECT DISTINCT ?film ?name WHERE {
+  ?film rdf:type dbo:Film ;
+        dbo:director ?d ;
+        rdfs:label ?name .
+  FILTER (lang(?name) = "en")
 }
 ORDER BY ?f
 ```
 
-Films must have a known running time (in seconds).
+Films must have a known director. This condition allows us to discard incorrect results (e.g. a Film Director who is associated to a rdf:type dbo:Film RDF triple. Film Directors are not Films!)
 
 #### Information
 
-+ Budget
-+ Box-Office revenue
-+ Running time
+##### Budget
+
+```
+SELECT ?b WHERE {
+  <uri> dbo:budget ?b
+}
+```
+
+Where `uri` is a film resource URI.
+
+##### Box-Office revenue
+
+```
+SELECT ?g WHERE {
+  <uri> dbo:gross ?g
+}
+```
+
+Where `uri` is a film resource URI.
+
+##### Running time
+
+```
+SELECT ?r WHERE {
+  <uri> dbo:runtime ?r
+}
+```
+
+Where `uri` is a film resource URI.
+
+#### Relationships
+
+##### Film Actors
+
+```
+
+```
+
+##### Film Director
+
+```
+
+```
+
+##### Film Music Composer
+
+```
+
+```
 
 ### Person
 
