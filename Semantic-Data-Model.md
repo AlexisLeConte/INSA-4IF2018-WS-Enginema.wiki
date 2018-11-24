@@ -6,11 +6,9 @@ Model Resources are the graph nodes users can search and obtain information abou
 
 Resources directly connected to the current (focused) Resource are shown in the graph.
 
-## Model Resources
+## Film Production Company
 
-### Film Production Company
-
-#### Definition
+### Definition
 
 Film Production Companies are defined by the following query:
 
@@ -26,9 +24,9 @@ SELECT ?company ?name WHERE {
 
 Film Production Companies can be film Distributors or Studios.
 
-#### Information
+### Information
 
-##### Number of employees
+#### Number of employees
 
 ```
 SELECT ?n WHERE {
@@ -39,9 +37,9 @@ SELECT ?n WHERE {
 
 Where `uri` is a company resource URI.
 
-#### Relationships
+### Relationships
 
-##### Films Produced
+#### Films Produced
 
 ```
 SELECT ?film ?name WHERE {
@@ -55,7 +53,7 @@ SELECT ?film ?name WHERE {
 
 Where `uri` is a compay resource URI.
 
-##### Films Distributed
+#### Films Distributed
 
 ```
 SELECT ?film ?name WHERE {
@@ -69,7 +67,7 @@ SELECT ?film ?name WHERE {
 
 Where `uri` is a compay resource URI.
 
-##### Other ideas (not implemented)
+#### Other ideas (not implemented)
 
 + Music composers who frequently worked for this studio, how many times ? (for a Studio)
 + Film directors who frequently worked for this studio, how many times ? (for a Studio)
@@ -78,9 +76,9 @@ Where `uri` is a compay resource URI.
 + Film producers that frequently worked with this studio, how many times ? (for a Studio)
 + Film studios that frequently worked with this distributor, how many times ? (for a Distributor)
 
-### Film
+## Film
 
-#### Definition
+### Definition
 
 Films are defined by the following query:
 
@@ -96,9 +94,9 @@ ORDER BY ?f
 
 Films must have a known director. This condition allows us to discard incorrect results (e.g. a Film Director who is associated to a rdf:type dbo:Film RDF triple. Film Directors are not Films!)
 
-#### Information
+### Information
 
-##### Budget
+#### Budget
 
 ```
 SELECT ?b WHERE {
@@ -108,7 +106,7 @@ SELECT ?b WHERE {
 
 Where `uri` is a film resource URI.
 
-##### Box-Office revenue
+#### Box-Office revenue
 
 ```
 SELECT ?g WHERE {
@@ -118,7 +116,7 @@ SELECT ?g WHERE {
 
 Where `uri` is a film resource URI.
 
-##### Running time
+#### Running time
 
 ```
 SELECT ?r WHERE {
@@ -128,9 +126,9 @@ SELECT ?r WHERE {
 
 Where `uri` is a film resource URI.
 
-#### Relationships
+### Relationships
 
-##### Film Actors
+#### Film Actors
 
 ```
 SELECT ?actor ?name WHERE {
@@ -143,7 +141,7 @@ SELECT ?actor ?name WHERE {
 
 Where `uri` is a film resource URI.
 
-##### Film Director
+#### Film Director
 
 ```
 SELECT ?director ?name WHERE {
@@ -156,7 +154,7 @@ SELECT ?director ?name WHERE {
 
 Where `uri` is a film resource URI.
 
-##### Film Music Composer
+#### Film Music Composer
 
 ```
 SELECT ?composer ?name WHERE {
@@ -169,17 +167,25 @@ SELECT ?composer ?name WHERE {
 
 Where `uri` is a film resource URI.
 
-##### Film Studio
+#### Film Studio
 
+```
 
-
-##### Film Distributor
+```
 
 Where `uri` is a film resource URI.
 
-### Person
+#### Film Distributor
 
-#### Definition
+```
+
+```
+
+Where `uri` is a film resource URI.
+
+## Person
+
+### Definition
 
 Persons involved in film-making are resources defined by the role they played in the making of the film. They are of several types:
 
@@ -190,7 +196,7 @@ Persons involved in film-making are resources defined by the role they played in
 
 The corresponding Relationships will be described later.
 
-#### Information - Film Director
+### Information - Film Director
 
 + Number of films he produced
 + Major film
@@ -199,7 +205,7 @@ The corresponding Relationships will be described later.
 + Producers he frequently worked with
 + Studios he frequently worked for
 
-#### Information - Film Music Composer
+### Information - Film Music Composer
 
 + Number of films he composed music for
 + Major film
@@ -207,7 +213,7 @@ The corresponding Relationships will be described later.
 + Film Directors he frequently worked with
 + Studios he frequently worked for
 
-#### Information - Film Producer
+### Information - Film Producer
 
 + Number of films he produced
 + Major film
@@ -216,7 +222,7 @@ The corresponding Relationships will be described later.
 + Film Directors he frequently worked with
 + Studios he frequently worked for
 
-#### Information - Actor
+### Information - Actor
 
 + Number of films he starred in
 + Major films
@@ -224,43 +230,3 @@ The corresponding Relationships will be described later.
 + Actors he frequently worked with
 + Producers he frequently worked with
 + Studios he frequently worked for
-
-## Relationships (Keywords)
-
-Relationships are the links between Resources that allow the user to navigate in the graph.
-
-### Film was produced by Studio
-`?film dbp:studio ?studio`
-
-Label : `produced` or `produced by`
-
-### Film was distributed by Distributor
-`?film dbo:distributor ?distributor`
-
-Label : `distributed` or `distributed by`
-
-### Actor starred in Film
-`?film dbo:starring ?actor`
-
-Label : `starred` or `starred in`
-
-### Music Composer composed music for Film
-`?film dbo:musicComposer ?composer`
-
-Label : `music composer of` or `music composed by`
-
-### Director directed Film
-`?film dbo:director ?director`
-
-Label : `directed` or `directed by`
-
-### Producer produced Film
-`?film dbo:producer ?producer`
-
-Label : `produced` or `produced by`
-
-### Company is subsidiary of Company
-`?`
-
-### Company is parent company of Company
-`?`
