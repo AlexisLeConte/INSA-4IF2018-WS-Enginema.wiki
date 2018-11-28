@@ -31,9 +31,11 @@ Every data transfer must be formatted in Json, and must observe the following ru
 
 When the Java Servlet starts, the System tries to load into its RAM all the DBpedia resource names and URIs of our Data Model from local cache files. Then, in a background process, requests are sent to DBpedia to update the local cache files information, and to update the data that was loaded in RAM. This can take up to a few minutes, depending on network load.
 
-The cache allows the System to be immediately operational from the start-up, because fetching big amounts of data (up to 10MB) from DBpedia takes a lot of time from the User's point of view. The cached data is used to answer User's queries until the update is done.
+The cache allows the System to be immediately operational from the start-up, because fetching big amounts of data (up to 10MB) from DBpedia takes a lot of time from the User's point of view. The cached data is used to answer User's queries until the update is done, therefore hiding the update process to the User.
 
 **If the cache files were empty or did not exist at System start-up, the System will not be immediately operational, because the update has to be done first.**
+
+**The path to the cache files has to be hard-coded in `ResourceServices.java` (`CACHE_PATH`)**
 
 ### UC1 - Search Suggested Resource
 
