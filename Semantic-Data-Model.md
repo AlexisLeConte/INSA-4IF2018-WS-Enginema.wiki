@@ -231,37 +231,48 @@ Persons involved in film-making are resources defined by the role they played in
   }
   ```
 
-### Film Director Information
+### Film Director Relationships
 
-+ Number of films he produced
-+ Major film
-+ Actors he frequently worked with
-+ Music Composers he frequently worked with
-+ Producers he frequently worked with
-+ Studios he frequently worked for
+#### (Major) Films produced
 
-### Information - Film Music Composer
 
-+ Number of films he composed music for
-+ Major film
-+ Producers he frequently worked with
-+ Film Directors he frequently worked with
-+ Studios he frequently worked for
 
-### Information - Film Producer
+#### Actors he/she frequently worked with
 
-+ Number of films he produced
-+ Major film
-+ Actors he frequently worked with
-+ Music Composers he frequently worked with
-+ Film Directors he frequently worked with
-+ Studios he frequently worked for
 
-### Information - Actor
 
-+ Number of films he starred in
-+ Major films
-+ Awards
-+ Actors he frequently worked with
-+ Producers he frequently worked with
-+ Studios he frequently worked for
+#### Music Composers he/she frequently worked with
+
+
+
+#### Studios he/she frequently worked for
+
+
+
+### Music Composer Relationships
+
+#### (Major) Films he/she composed music for
+
+
+
+#### Film Directors he/she frequently worked with
+
+
+
+#### Studios he/she frequently worked for
+
+
+
+### Actor Relationships
+
+#### Major films he/she starred in
+
+
+
+#### Actors he/she frequently starred with in the same film
+
+
+
+#### Studios he/she frequently worked for
+
+
