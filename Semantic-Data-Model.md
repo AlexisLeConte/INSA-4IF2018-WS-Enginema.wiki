@@ -200,13 +200,36 @@ Persons involved in film-making are resources defined by the role they played in
 + Film Director (has directed at least one film)
   ```
   SELECT DISTINCT ?director ?name WHERE {
-    
+    ?f rdf:type dbo:Film ;
+       dbo:runtime ?r ;
+       dbo:director ?director .
+    ?director rdfs:label ?name ;
+              rdf:type dbo:Person .
+    FILTER (lang(?name) = "en")
   }
   ```
 + Film Music Composer (has composed music for at least one film)
-
+  ```
+  SELECT DISTINCT ?musicComposer ?name WHERE {
+    ?f rdf:type dbo:Film ;
+       dbo:runtime ?r ;
+       dbo:musicComposer ?musicComposer .
+    ?musicComposer rdfs:label ?name ;
+                   rdf:type dbo:Person .
+    FILTER (lang(?name) = "en")
+  }
+  ```
 + Actor (starred in at least one film)
-
+  ```
+  SELECT DISTINCT ?actor ?name WHERE {
+    ?f rdf:type dbo:Film ;
+       dbo:runtime ?r ;
+       dbo:starring ?actor .
+    ?actor rdfs:label ?name ;
+           rdf:type dbo:Person .
+    FILTER (lang(?name) = "en")
+  }
+  ```
 
 ### Film Director Information
 
