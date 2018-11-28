@@ -233,46 +233,89 @@ Persons involved in film-making are resources defined by the role they played in
 
 ### Film Director Relationships
 
-#### (Major) Films produced
+#### (Major) Films he/she directed
 
+```
+SELECT ?film ?name WHERE {
+  ?film rdf:type dbo:Film ;
+        dbo:director <uri> ;
+        rdfs:label ?name .
+  FILTER (lang(?name) = "en") .
+  OPTIONAL {?film dbo:gross ?gross}
+} ORDER BY DESC(xsd:integer(?gross))
+```
 
+Where `uri` is a film director resource URI.
 
 #### Actors he/she frequently worked with
 
+```
+SELECT ?a ?name (COUNT(?f) as ?n) WHERE {
+  ?f rdf:type dbo:Film ;
+     dbo:director <uri> ;
+     dbo:starring ?a .
+  ?a rdfs:label ?name .
+  FILTER (lang(?name) = "en") .
+  FILTER(?a != <uri>) .
+}
+GROUP BY ?a ?name
+ORDER BY DESC(?n)
+LIMIT 4
+```
 
+Where `uri` is a film director resource URI.
 
 #### Music Composers he/she frequently worked with
 
+```
+SELECT ?m ?name (COUNT(?f) as ?n) WHERE {
+  ?f rdf:type dbo:Film ;
+     dbo:director <uri> ;
+     dbo:musicComposer ?m .
+  ?m rdfs:label ?name .
+  FILTER (lang(?name) = "en") .
+  FILTER(?m != <uri>) .
+}
+GROUP BY ?m ?name
+ORDER BY DESC(?n)
+LIMIT 4
+```
 
+Where `uri` is a film director resource URI.
 
 #### Studios he/she frequently worked for
 
+```
+SELECT ?s ?name (COUNT(?f) as ?n) WHERE {
+  ?f rdf:type dbo:Film ;
+     dbo:director <uri> ;
+     dbp:studio ?s .
+  ?s rdfs:label ?name .
+  FILTER (lang(?name) = "en") .
+}
+GROUP BY ?s ?name
+ORDER BY DESC(?n)
+LIMIT 4
+```
 
+Where `uri` is a film director resource URI.
 
 ### Music Composer Relationships
 
+These queries are very similar to director queries.
+
 #### (Major) Films he/she composed music for
-
-
 
 #### Film Directors he/she frequently worked with
 
-
-
 #### Studios he/she frequently worked for
-
-
 
 ### Actor Relationships
 
+These queries are very similar to director queries.
+
 #### Major films he/she starred in
-
-
 
 #### Actors he/she frequently starred with in the same film
 
-
-
 #### Studios he/she frequently worked for
-
-
