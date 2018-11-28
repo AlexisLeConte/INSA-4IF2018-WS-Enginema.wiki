@@ -98,8 +98,8 @@ Then, the Graph Area and the Side Panel are updated. The Graph Area focused node
   + field `responseType` has value `resourceInfoGraph`
   + field `responseContent` contains information about the resource, and a graph description
     + field `resourceInfo` contains several optional fields giving relevant information about the resource
-      + field `Type` contains a list of types associated to the resources. Types may be the following: `film`, `company`, `actor`, `director`, `musicComposer`
-      + other fields may have specific kinds of structures
+      + field `Type` contains a list of types associated to the resource. Types may be the following: `film`, `company`, `actor`, `director`, `musicComposer`
+      + other fields may have different kinds of structures
     + field `resourceGraph` contains a graph description in the Arbor.js Json graph format
       + a node data field has the following format: `{name: "", uri: "", color: ""}`
       + an edge data field has the following format: `{type: ""}`
