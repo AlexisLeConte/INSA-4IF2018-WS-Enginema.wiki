@@ -40,7 +40,7 @@ Users can click on a suggestion to make their first query, which triggers UC3.
 + Servlet Initialization: Resource names and URIs are collected from DBpedia and stored locally
 + Index.html loads: An asynchronous HTTP GET request is sent to the Servlet
   + field `action` has value `loadSuggestions`
-+ The Servlet selects randomly 5 resources and packs their name + uri into a Json reponse to send to the web page
++ The Servlet selects randomly some resources and packs their name + uri into a Json reponse to send to the web page
   + field `responseType` has value `suggestions`
   + field `responseContent` contains a list of suggestions
     + for each suggestion, there are three fields: `resourceName`, `resourceType` and `resourceUri`
@@ -65,8 +65,7 @@ Then, the User clicks on a resource, which triggers UC3.
   + field `action` has value `queryByName`
   + field `query` has for value the text typed by the user
 + The Servlet matches the query with the resource names stored locally and returns the best matches to the web page
-  + the first pass of the matching algorithm tries to find the resource names that contain the query keywords
-  + the second pass of the matching algorithm applies the Levenshtein Distance and returns the best results
+  + the matching algorithm tries to find the resource names that contain the query keywords
   + field `responseType` has value `queryResults` or `noResult` if no results were found
   + field `responseContent` contains the query results
     + for each result, there are three fields: `resourceName`, `resourceType` and `resourceUri`
@@ -85,8 +84,8 @@ UC3 is accessible:
 + From UC2: The User clicks on a query result ;
 + From a non-empty Graph Area: The User clicks on a node to focus his exploration on this node.
 
-In UC3, we know the URI of the node selected by the User. As soon as the node is selected, a request is sent to the Servlet to get information about this node and its relationships.
-Then, the Graph Area and the Side Panel are updated. The Graph Area focused node (node at the center of the Graph) is now the node that was selected.
+In UC3, we know the URI of the resource selected by the User. As soon as the resource is selected, a request is sent to the Servlet to get information about this resource and its relationships.
+Then, the Graph Area and the Side Panel are updated. The Graph Area focused node (node at the center of the Graph) is now the resource that was selected.
 
 #### System Sequence
 
@@ -98,8 +97,9 @@ Then, the Graph Area and the Side Panel are updated. The Graph Area focused node
 + The Servlet sends its answer to the client web page
   + field `responseType` has value `resourceInfoGraph`
   + field `responseContent` contains information about the resource, and a graph description
-    + field `resourceInfo` contains a list of relevant information about the resource
-      + each information contains the fields: `infoType`, `infoValue`, `infoUri` (Optional)
+    + field `resourceInfo` contains several optional fields giving relevant information about the resource
+      + field `Type` contains a list of types associated to the resources. Types may be the following: `film`, `company`, `actor`, `director`, `musicComposer`
+      + other fields may have specific kinds of structures
     + field `resourceGraph` contains a graph description in the Arbor.js Json graph format
       + a node data field has the following format: `{name: "", uri: "", color: ""}`
       + an edge data field has the following format: `{type: ""}`
