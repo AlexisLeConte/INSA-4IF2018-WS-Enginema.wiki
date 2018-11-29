@@ -201,7 +201,6 @@ Persons involved in film-making are resources defined by the role they played in
   ```
   SELECT DISTINCT ?director ?name WHERE {
     ?f rdf:type dbo:Film ;
-       dbo:runtime ?r ;
        dbo:director ?director .
     ?director rdfs:label ?name ;
               rdf:type dbo:Person .
@@ -212,7 +211,7 @@ Persons involved in film-making are resources defined by the role they played in
   ```
   SELECT DISTINCT ?musicComposer ?name WHERE {
     ?f rdf:type dbo:Film ;
-       dbo:runtime ?r ;
+       dbo:director ?director ;
        dbo:musicComposer ?musicComposer .
     ?musicComposer rdfs:label ?name ;
                    rdf:type dbo:Person .
@@ -223,7 +222,7 @@ Persons involved in film-making are resources defined by the role they played in
   ```
   SELECT DISTINCT ?actor ?name WHERE {
     ?f rdf:type dbo:Film ;
-       dbo:runtime ?r ;
+       dbo:director ?director ;
        dbo:starring ?actor .
     ?actor rdfs:label ?name ;
            rdf:type dbo:Person .
