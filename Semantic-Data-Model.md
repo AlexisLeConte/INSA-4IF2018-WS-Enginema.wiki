@@ -87,7 +87,6 @@ SELECT DISTINCT ?film ?name WHERE {
         rdfs:label ?name .
   FILTER (lang(?name) = "en")
 }
-ORDER BY ?f
 ```
 
 Films must have a known director. This condition allows us to discard incorrect results (e.g. a Film Director who is associated to a rdf:type dbo:Film RDF triple. Film Directors are not Films!)
